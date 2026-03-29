@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Barangay Trapiche Health Portal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .hero-gradient { background: linear-gradient(to right, #1e40af, #3b82f6); }
+        .tab-active { border-bottom: 4px solid #ef4444; color: #b91c1c; font-weight: 900; }
+        .hidden-tab { display: none; }
+        .service-card:hover { transform: translateY(-5px); transition: 0.3s; }
+        select { -webkit-appearance: none; -moz-appearance: none; appearance: none; }
+    </style>
+</head>
+<body class="bg-slate-50 font-sans text-slate-800">
+
+    <div class="bg-red-600 text-white py-2 px-4 text-center font-bold text-xs md:text-sm shadow-md">
+        <i class="fas fa-ambulance mr-2"></i> LIBRENG AMBULANCE & RESCUE (WALANG GAS/DRIVER FEE) | CALL: [INSERT CONTACT]
+    </div>
+
+    <nav class="bg-white shadow-md sticky top-0 z-50">
+        <div class="container mx-auto px-4 flex justify-between items-center">
+            <div class="flex items-center py-3">
+                <div class="w-10 h-10 bg-blue-700 rounded-full flex items-center justify-center text-white font-black italic mr-2">BT</div>
+                <div class="hidden sm:block">
+                    <h1 class="text-xs font-black text-red-700 leading-none uppercase">Barangay Trapiche</h1>
+                    <p class="text-[9px] font-bold text-orange-600 tracking-tighter">TANAUAN, BATANGAS</p>
+                </div>
+            </div>
+            
+            <div class="flex space-x-1 sm:space-x-6">
+                <button onclick="showTab('home')" id="btn-home" class="py-5 px-2 text-xs sm:text-sm uppercase tab-active">Home</button>
+                <button onclick="showTab('services')" id="btn-services" class="py-5 px-2 text-xs sm:text-sm font-bold text-slate-500 uppercase">Services</button>
+                <button onclick="showTab('vaccines')" id="btn-vaccines" class="py-5 px-2 text-xs sm:text-sm font-bold text-slate-500 uppercase">Vaccines</button>
+                <button onclick="showTab('book')" id="btn-book" class="py-5 px-3 font-black text-xs sm:text-sm text-green-600 hover:text-green-700 uppercase border-b-4 border-transparent">
+                    <i class="fas fa-calendar-plus mr-1"></i> Book Now
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <div id="tab-home" class="tab-content">
+        <section class="hero-gradient text-white py-16">
+            <div class="container mx-auto px-4 flex flex-col md:flex-row items-center justify-between">
+                <div class="md:w-3/5 mb-10 md:mb-0">
+                    <h2 class="text-lg font-bold tracking-widest uppercase opacity-80 mb-2">Tulong Para Sa</h2>
+                    <h3 class="text-5xl md:text-7xl font-black mb-6 leading-tight uppercase italic">KALUSUGAN <br><span class="text-blue-200">SA TRAPICHE</span></h3>
+                    <p class="text-lg opacity-90 mb-8 max-w-lg">Mabilis at maaasahang serbisyong medikal para sa lahat ng mga constitutents. Libreng ambulance, gamot, at bakuna.</p>
+                    <div class="inline-block bg-yellow-400 text-blue-900 px-6 py-2 rounded-full font-bold shadow-lg animate-bounce">
+                        Libreng Gamot sa Senior at Bata!
+                    </div>
+                </div>
+
+                <div class="bg-white text-slate-900 p-8 rounded-3xl shadow-2xl w-full max-w-sm border-t-8 border-green-600">
+                    <h4 class="text-center font-black text-green-700 mb-4 uppercase italic">Book Appointment!</h4>
+                    <div class="bg-slate-100 p-6 rounded-2xl mb-6 flex flex-col items-center justify-center border-2 border-dashed border-slate-300">
+                        <i class="fas fa-qrcode text-7xl text-slate-400 mb-4"></i>
+                        <p class="text-slate-500 text-[10px] font-black text-center uppercase tracking-widest">Scan to Visit Portal Anytime</p>
+                    </div>
+                    <button onclick="showTab('book')" class="w-full bg-blue-700 text-white font-black py-4 rounded-xl hover:bg-blue-800 transition shadow-lg uppercase">
+                        GET STARTED
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <section class="container mx-auto px-4 py-12 grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div class="bg-blue-900 text-white p-8 rounded-3xl flex items-center space-x-6 cursor-pointer" onclick="showTab('services')">
+                <i class="fas fa-hand-holding-heart text-5xl text-blue-300"></i>
+                <div>
+                    <h4 class="font-black text-2xl italic uppercase">Financial Aid</h4>
+                    <p class="opacity-70">Para sa mga Indigent Constituents.</p>
+                </div>
+            </div>
+            <div class="bg-green-700 text-white p-8 rounded-3xl flex items-center space-x-6 cursor-pointer" onclick="showTab('vaccines')">
+                <i class="fas fa-syringe text-5xl text-green-300"></i>
+                <div>
+                    <h4 class="font-black text-2xl italic uppercase">Vaccine Supply</h4>
+                    <p class="opacity-70">Available na Bakuna at Maintenance Meds.</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <div id="tab-services" class="tab-content hidden-tab container mx-auto px-4 py-12">
+        <h3 class="text-3xl font-black text-blue-900 mb-8 border-l-8 border-red-600 pl-4 uppercase italic">Barangay Health Services</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div class="bg-white p-8 rounded-2xl shadow-lg border-b-4 border-red-500 service-card">
+                <div class="text-red-600 text-4xl mb-4"><i class="fas fa-ambulance"></i></div>
+                <h4 class="text-2xl font-bold mb-3">Libreng Ambulance</h4>
+                <p class="text-slate-600 italic">Isang tunay na ambulance at rescue vehicle. **Walang bayad** sa gas at driver.</p>
+            </div>
+            <div class="bg-white p-8 rounded-2xl shadow-lg border-b-4 border-green-500 service-card">
+                <div class="text-green-600 text-4xl mb-4"><i class="fas fa-coins"></i></div>
+                <h4 class="text-2xl font-bold mb-3">Financial Assistance</h4>
+                <p class="text-slate-600 italic">Financial aid para sa mga indigent constituents ng Brgy. Trapiche.</p>
+            </div>
+            <div class="bg-white p-8 rounded-2xl shadow-lg border-b-4 border-blue-500 service-card">
+                <div class="text-blue-600 text-4xl mb-4"><i class="fas fa-pills"></i></div>
+                <h4 class="text-2xl font-bold mb-3">Libreng Gamot</h4>
+                <p class="text-slate-600 italic">Available maintenance meds para sa mga Seniors at bitamina para sa mga Bata.</p>
+            </div>
+            <div class="bg-white p-8 rounded-2xl shadow-lg border-b-4 border-purple-500 service-card">
+                <div class="text-purple-600 text-4xl mb-4"><i class="fas fa-users-medical"></i></div>
+                <h4 class="text-2xl font-bold mb-3">Family Planning</h4>
+                <p class="text-slate-600 italic">Counseling at medical support para sa pagpaplano ng pamilya.</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="tab-vaccines" class="tab-content hidden-tab container mx-auto px-4 py-12">
+        <h3 class="text-3xl font-black text-blue-900 mb-8 border-l-8 border-green-600 pl-4 uppercase italic">Vaccine & Meds Inventory</h3>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="bg-white p-6 rounded-2xl shadow-md border-t-8 border-blue-400">
+                <h4 class="font-black text-blue-800 mb-4 uppercase"><i class="fas fa-baby mr-2"></i> Babies (0-11 mo)</h4>
+                <ul class="space-y-2 text-sm font-bold">
+                    <li class="bg-slate-50 p-2 rounded">Penta / Pentavalent</li>
+                    <li class="bg-slate-50 p-2 rounded">OPV (Oral Polio) / PCV</li>
+                    <li class="bg-slate-50 p-2 rounded">MR & MMR (Measles)</li>
+                    <li class="bg-blue-600 text-white p-2 rounded italic">Meds: Drops, Syrup, Cetirizine</li>
+                </ul>
+            </div>
+            <div class="bg-white p-6 rounded-2xl shadow-md border-t-8 border-purple-400">
+                <h4 class="font-black text-purple-800 mb-4 uppercase"><i class="fas fa-female mr-2"></i> Maternal/Adult</h4>
+                <ul class="space-y-2 text-sm font-bold">
+                    <li class="bg-red-50 p-2 rounded text-red-700">Pregnant: Anti-Tetanus (6-7 mo)</li>
+                    <li class="bg-slate-50 p-2 rounded">Toddler (2-8 yrs): MRC Measles</li>
+                    <li class="bg-slate-50 p-2 rounded">Anti-TB Program</li>
+                </ul>
+            </div>
+            <div class="bg-white p-6 rounded-2xl shadow-md border-t-8 border-orange-400">
+                <h4 class="font-black text-orange-800 mb-4 uppercase"><i class="fas fa-blind mr-2"></i> Senior Citizens</h4>
+                <ul class="space-y-2 text-sm font-bold">
+                    <li class="bg-green-600 text-white p-2 rounded italic">Maintenance: Lozartan</li>
+                    <li class="bg-slate-50 p-2 rounded">Annual Flu Vaccine</li>
+                    <li class="bg-slate-50 p-2 rounded">Anti-Pneumonia Vaccine</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div id="tab-book" class="tab-content hidden-tab container mx-auto px-4 py-12">
+        <div class="max-w-xl mx-auto bg-white rounded-3xl shadow-2xl overflow-hidden border border-slate-200">
+            <div class="bg-green-600 p-8 text-white text-center">
+                <h3 class="text-3xl font-black uppercase italic tracking-tighter">Submit Request</h3>
+                <p class="text-xs font-bold opacity-80 mt-1 uppercase">Brgy. Trapiche Health Unit</p>
+            </div>
+            
+            <form id="healthForm" class="p-8 space-y-5">
+                <div>
+                    <label class="block text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1">Full Name</label>
+                    <input type="text" name="name" required class="w-full p-4 bg-slate-50 border rounded-xl outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+                <div>
+                    <label class="block text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1">Contact Number</label>
+                    <input type="tel" name="contact" placeholder="09XXXXXXXXX" required class="w-full p-4 bg-slate-50 border rounded-xl outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+                <div>
+                    <label class="block text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1">Service Needed</label>
+                    <select name="service" class="w-full p-4 bg-slate-50 border rounded-xl outline-none focus:ring-2 focus:ring-blue-500 font-bold">
+                        <option>Baby Immunization / Vaccines</option>
+                        <option>Toddler MRC Measles (2-8 yrs)</option>
+                        <option>Senior Maintenance (Lozartan)</option>
+                        <option>Senior Flu/Pneumonia Shot</option>
+                        <option>Prenatal Anti-Tetanus (6-7 mo)</option>
+                        <option>Financial Assistance Inquiry</option>
+			<option>General Check-up</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1">Preferred Date</label>
+                    <input type="date" name="date" id="datePicker" required class="w-full p-4 bg-slate-50 border rounded-xl">
+                </div>
+                <button type="submit" id="submitBtn" class="w-full bg-blue-700 text-white font-black py-5 rounded-2xl shadow-xl hover:bg-blue-800 transition uppercase tracking-widest">
+                    Submit Appointment
+                </button>
+            </form>
+
+            <div id="successMsg" class="hidden p-12 text-center bg-white">
+                <div class="text-green-500 text-6xl mb-4"><i class="fas fa-check-circle"></i></div>
+                <h4 class="text-2xl font-black text-slate-800">REQUEST SENT!</h4>
+                <p class="text-slate-500 mt-2">Maaari po nating antayin ang text confirmation mula sa Health Center. Salamat!</p>
+                <button onclick="showTab('home')" class="mt-8 text-blue-600 font-bold underline">Balik sa Home</button>
+            </div>
+        </div>
+    </div>
+
+    <footer class="bg-slate-900 text-white py-12 mt-12 text-center">
+        <p class="font-black text-lg uppercase italic tracking-widest">Barangay Trapiche</p>
+        <p class="text-[10px] opacity-50 uppercase tracking-widest mt-2">Official Health Portal &copy; 2026</p>
+    </footer>
+
+    <script>
+        // 1. NAVIGATION LOGIC
+        function showTab(tabName) {
+            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.add('hidden-tab'));
+            document.getElementById('tab-' + tabName).classList.remove('hidden-tab');
+
+            document.querySelectorAll('nav button').forEach(btn => {
+                btn.classList.remove('tab-active');
+                btn.classList.add('text-slate-500', 'font-bold');
+            });
+            document.getElementById('btn-' + tabName).classList.add('tab-active');
+            document.getElementById('btn-' + tabName).classList.remove('text-slate-500');
+            window.scrollTo(0,0);
+        }
+
+        // 2. GOOGLE SHEETS INTEGRATION
+        // REPLACE THE URL BELOW WITH YOUR GOOGLE WEB APP URL
+        const scriptURL = 'https://script.google.com/macros/s/AKfycbwBji09p2gyzPB3UEQg818LCgGq2kCnIyoM8ZxZ0fV4mLqfPSva822cM4nxe5WIQaVy/exec';
+        
+        const form = document.getElementById('healthForm');
+        const btn = document.getElementById('submitBtn');
+        const successMsg = document.getElementById('successMsg');
+
+        document.getElementById('datePicker').min = new Date().toISOString().split("T")[0];
+
+        form.addEventListener('submit', e => {
+            e.preventDefault();
+            btn.disabled = true;
+            btn.innerHTML = "<i class='fas fa-spinner fa-spin mr-2'></i> Sending...";
+
+            fetch(scriptURL, { method: 'POST', body: new FormData(form)})
+                .then(response => {
+                    form.classList.add('hidden');
+                    successMsg.classList.remove('hidden');
+                    btn.disabled = false;
+                    btn.innerHTML = "Submit Appointment";
+                })
+                .catch(error => {
+                    alert("Error! Pakicheck ang iyong internet connection.");
+                    btn.disabled = false;
+                    btn.innerHTML = "Submit Appointment";
+                });
+        });
+    </script>
+</body>
+</html>
